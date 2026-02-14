@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? 💖</title>
+    <link rel="stylesheet" href="valen.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Question Screen -->
+        <div class="question-box" id="questionBox">
+            <h1>Can you be my Valentine? 💝</h1>
+            <div class="buttons">
+                <button class="yes-btn" onclick="handleYes()">Yes 💖</button>
+                <button class="no-btn" onclick="handleNo()">No 💔</button>
+            </div>
+        </div>
+
+        <!-- Success Screen -->
+        <div class="success-box" id="successBox">
+            <div class="success-message">
+                <h2>Yay! I love you so much baby ❤️</h2>
+                <img src="f2d759da-a736-4227-8ebd-280e2d46e1c9.jpg" 
+                     alt="Couple celebrating" 
+                     class="couple-image">
+                <p style="color: #ff1493; font-size: 1.3em; margin-top: 20px;">
+                    You made my day! 💕✨
+                </p>
+                <button class="try-again-btn" onclick="tryAgain()">Try Again 🔄</button>
+            </div>
+        </div>
+
+        <!-- Sad Screen -->
+        <div class="sad-box" id="sadBox">
+            <div class="sad-message">
+                <h2>Ouch....... 💔😢</h2>
+                <div class="sad-emoji">😭</div>
+                <p style="color: #666; font-size: 1.2em; margin-top: 20px;">
+                    Maybe next time... 💔
+                </p>
+                <button class="try-again-btn" onclick="tryAgain()">Try Again 🔄</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="valen.js"></script>
+</body>
+</html>

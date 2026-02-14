@@ -1,0 +1,252 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 100%);
+    transition: all 0.5s ease;
+    overflow: hidden;
+}
+
+body.sad {
+    background: linear-gradient(135deg, #d0d0d0 0%, #a0a0a0 100%);
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+    max-width: 500px;
+    width: 90%;
+}
+
+/* Question Screen */
+.question-box {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 30px;
+    box-shadow: 0 10px 40px rgba(255, 105, 180, 0.3);
+    animation: fadeIn 0.6s ease;
+}
+
+h1 {
+    color: #ff1493;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    animation: bounce 1s ease infinite;
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 1.3em;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.yes-btn {
+    background: linear-gradient(135deg, #ff6b9d 0%, #ff1493 100%);
+    color: white;
+}
+
+.yes-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(255, 20, 147, 0.4);
+}
+
+.no-btn {
+    background: linear-gradient(135deg, #ffb6c1 0%, #ff69b4 100%);
+    color: white;
+}
+
+.no-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Try Again Button */
+.try-again-btn {
+    margin-top: 30px;
+    padding: 12px 35px;
+    font-size: 1.1em;
+    background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(142, 68, 173, 0.3);
+}
+
+.try-again-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(142, 68, 173, 0.5);
+}
+
+/* Success Screen */
+.success-box {
+    display: none;
+    animation: fadeIn 0.8s ease;
+}
+
+.success-box.active {
+    display: block;
+}
+
+.success-message {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 30px;
+    box-shadow: 0 10px 40px rgba(255, 105, 180, 0.3);
+}
+
+.success-message h2 {
+    color: #ff1493;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    animation: heartbeat 1.5s ease infinite;
+}
+
+.couple-image {
+    width: 100%;
+    max-width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin: 20px auto;
+    box-shadow: 0 8px 30px rgba(255, 105, 180, 0.4);
+    display: block;
+}
+
+/* Sad Screen */
+.sad-box {
+    display: none;
+    animation: fadeIn 0.8s ease;
+}
+
+.sad-box.active {
+    display: block;
+}
+
+.sad-message {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.sad-message h2 {
+    color: #666;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.sad-emoji {
+    font-size: 8em;
+    animation: cry 2s ease infinite;
+}
+
+/* Floating Hearts Animation */
+.heart {
+    position: fixed;
+    font-size: 2em;
+    color: #ff1493;
+    animation: float 4s ease-in infinite;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Keyframe Animations */
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.1);
+    }
+    50% {
+        transform: scale(1);
+    }
+    75% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes cry {
+    0%, 100% {
+        transform: rotate(-5deg);
+    }
+    50% {
+        transform: rotate(5deg);
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2em;
+    }
+
+    button {
+        padding: 12px 30px;
+        font-size: 1.1em;
+    }
+
+    .success-message h2,
+    .sad-message h2 {
+        font-size: 1.8em;
+    }
+
+    .couple-image {
+        max-width: 250px;
+        height: 250px;
+    }
+}
